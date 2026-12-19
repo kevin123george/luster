@@ -4,15 +4,29 @@
 
 **Luster** is a native macOS system cleaner, visual storage treemap, exact duplicate finder, Docker & local LLM pruner, app uninstaller, and live Mach/IOKit telemetry & active TCP port monitor — built in pure Swift 6, SwiftUI, AppKit, Darwin `getattrlistbulk(2)` / `libproc`, Quartz Quick Look, CryptoKit, and `AVAudioEngine` under an adaptive **Archival Drafting Paper & Matte Blackboard** design system. Zero subscriptions, zero background bloat, instant `⌘K` Command Palette, and Trash-first safety defaults with **`⌘Z` Undo**.
 
-🌐 **Website:** [atelier-astra.github.io/luster](https://atelier-astra.github.io/luster/)
+🌐 **Website:** [atelier-astra.github.io/luster](https://atelier-astra.github.io/luster/) · 🎨 **Design System:** [atelier-astra/design-system](https://github.com/atelier-astra/design-system)
 
-| Smart Care (Archival Paper) | Space Lens Treemap | Live Monitor & Active Ports |
-| :---: | :---: | :---: |
-| ![Smart Care — Archival Paper](docs/screenshots/luster-paper-smartcare.png) | ![Space Lens Treemap](docs/screenshots/luster-paper-treemap.png) | ![Live Monitor & Active Ports](docs/screenshots/luster-paper-ports.png) |
+<p align="center">
+  <img src="docs/media/luster-social-preview.jpg" alt="Luster — Archival Paper & Matte Blackboard macOS Studio" width="100%">
+</p>
 
-| Matte Blackboard (`⌥⌘T`) | Developer Junk (Docker & LLMs) | Applications & Leftovers |
-| :---: | :---: | :---: |
-| ![Smart Care — Matte Blackboard](docs/screenshots/luster-smartcare.png) | ![Developer Junk](docs/screenshots/luster-devjunk.png) | ![Applications](docs/screenshots/luster-apps.png) |
+<details>
+<summary><strong>Explore all 5 modules (Paper &amp; Blackboard screenshots)</strong></summary>
+<br>
+
+| Smart Care (Archival Paper) | Space Lens Treemap (`Home` &amp; `Macintosh HD`) |
+| :---: | :---: |
+| ![Smart Care — Archival Paper](docs/screenshots/luster-paper-smartcare.png) | ![Space Lens Treemap](docs/screenshots/luster-paper-treemap.png) |
+
+| Live Monitor &amp; Active Ports (Blackboard) | Developer Junk (Docker, Podman &amp; LLMs) |
+| :---: | :---: |
+| ![Live Monitor & Active Ports](docs/screenshots/luster-ports.png) | ![Developer Junk](docs/screenshots/luster-devjunk.png) |
+
+| Applications &amp; Leftovers | Smart Care (Matte Blackboard · `⌥⌘T`) |
+| :---: | :---: |
+| ![Applications & Leftovers](docs/screenshots/luster-paper-apps.png) | ![Smart Care — Matte Blackboard](docs/screenshots/luster-smartcare.png) |
+
+</details>
 
 ## Install via Homebrew (Recommended · macOS 14.0+ Universal)
 

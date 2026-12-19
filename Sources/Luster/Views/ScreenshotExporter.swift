@@ -31,7 +31,10 @@ enum ScreenshotExporter {
         if let firstDev = vm.cleanup.devJunkGroups.firstIndex(where: { !$0.items.isEmpty }) {
             vm.cleanup.devJunkGroups[firstDev].isExpanded = true
         }
-        await vm.scanSpaceLens(at: FileManager.default.homeDirectoryForCurrentUser, pushStack: false)
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        let projectsDir = home.appendingPathComponent("projects", isDirectory: true)
+        let lensRoot = FileManager.default.fileExists(atPath: projectsDir.path) ? projectsDir : home
+        await vm.scanSpaceLens(at: lensRoot, pushStack: false)
         await vm.runAppsScan()
 
         // Capture real live CPU, Network, and Disk I/O telemetry samples for Monitor view
