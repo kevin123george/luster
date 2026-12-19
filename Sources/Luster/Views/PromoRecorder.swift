@@ -199,11 +199,11 @@ enum PromoRecorder {
         var didOpenSpaceLens = false
         var didDrillSpaceLens = false
         var didOpenDevJunk = false
+        var didOpenApps = false
         var didOpenMonitor = false
         var didSwitchToPorts = false
         var didFlipToBlackboard = false
         var didCollapseSidebar = false
-        var didExpandSidebar = false
         var didOpenCommandPalette = false
 
         var darkBlend: CGFloat = 0.0
@@ -212,8 +212,8 @@ enum PromoRecorder {
         for frame in 0..<totalFrames {
             let t = Double(frame) / Double(fps)
 
-            // Live choreography cues
-            if t >= 4.4 && !didExpandSmartCare {
+            // Live choreography cues covering all 5 modules + Paper <-> Blackboard + ⌘K
+            if t >= 4.0 && !didExpandSmartCare {
                 didExpandSmartCare = true
                 if let idx = vm.cleanup.smartCareGroups.firstIndex(where: { !$0.items.isEmpty }) {
                     withAnimation(.spring(response: 0.30, dampingFraction: 0.86)) {
@@ -221,18 +221,18 @@ enum PromoRecorder {
                     }
                 }
             }
-            if t >= 7.6 && !didOpenSpaceLens {
+            if t >= 6.8 && !didOpenSpaceLens {
                 didOpenSpaceLens = true
                 vm.selectedTab = .spaceLens
                 vm.spaceLens.displayMode = .treemap
             }
-            if t >= 10.6 && !didDrillSpaceLens {
+            if t >= 9.4 && !didDrillSpaceLens {
                 didDrillSpaceLens = true
                 if let drillTarget {
                     Task { await vm.scanSpaceLens(at: drillTarget, pushStack: true) }
                 }
             }
-            if t >= 14.0 && !didOpenDevJunk {
+            if t >= 12.2 && !didOpenDevJunk {
                 didOpenDevJunk = true
                 vm.selectedTab = .devJunk
                 if let devIdx = vm.cleanup.devJunkGroups.firstIndex(where: { !$0.items.isEmpty }) {
@@ -241,34 +241,32 @@ enum PromoRecorder {
                     }
                 }
             }
-            if t >= 17.6 && !didOpenMonitor {
+            if t >= 15.6 && !didOpenApps {
+                didOpenApps = true
+                vm.selectedTab = .apps
+            }
+            if t >= 18.6 && !didOpenMonitor {
                 didOpenMonitor = true
                 vm.selectedTab = .monitor
                 vm.telemetry.monitorLedgerTab = .cpu
             }
-            if t >= 20.0 && !didSwitchToPorts {
+            if t >= 20.8 && !didSwitchToPorts {
                 didSwitchToPorts = true
                 vm.telemetry.monitorLedgerTab = .ports
             }
-            if t >= 22.8 && !didFlipToBlackboard {
+            if t >= 23.4 && !didFlipToBlackboard {
                 didFlipToBlackboard = true
                 vm.prefs.surfaceMode = .blackboard
                 window.appearance = NSAppearance(named: .darkAqua)
                 window.backgroundColor = NSColor(red: 0.090, green: 0.102, blue: 0.098, alpha: 1)
             }
-            if t >= 24.6 && !didCollapseSidebar {
+            if t >= 24.9 && !didCollapseSidebar {
                 didCollapseSidebar = true
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
                     vm.isSidebarCollapsed = true
                 }
             }
-            if t >= 26.0 && !didExpandSidebar {
-                didExpandSidebar = true
-                withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
-                    vm.isSidebarCollapsed = false
-                }
-            }
-            if t >= 26.8 && !didOpenCommandPalette {
+            if t >= 26.4 && !didOpenCommandPalette {
                 didOpenCommandPalette = true
                 withAnimation(.easeOut(duration: 0.16)) {
                     vm.isShowingCommandPalette = true
@@ -277,7 +275,7 @@ enum PromoRecorder {
 
             // Gently tick CPU telemetry once per second during Monitor scene so waveform feels alive
             let sec = Int(t)
-            if t >= 17.6 && t < 28.5 && sec != lastTickSecond {
+            if t >= 18.6 && t < 28.5 && sec != lastTickSecond {
                 lastTickSecond = sec
                 if let snap = tel.readCPUSnapshot() {
                     vm.telemetry.cpu = snap
@@ -289,7 +287,7 @@ enum PromoRecorder {
             }
 
             // Smoothly transition studio background darkBlend (0 = Paper, 1 = Blackboard)
-            let targetDark: CGFloat = (t >= 22.8) ? 1.0 : 0.0
+            let targetDark: CGFloat = (t >= 23.4) ? 1.0 : 0.0
             darkBlend += (targetDark - darkBlend) * 0.14
 
             // Let SwiftUI advance live animations & TimelineView for one real frame slice
@@ -335,16 +333,18 @@ enum PromoRecorder {
 
     private static func caption(for t: Double) -> CaptionSpec? {
         switch t {
-        case 2.8..<7.5:
-            return CaptionSpec(eyebrow: "01 / SMART CARE", headline: "Live Mac vitals, running-app guards & Trash-first cleanup")
-        case 7.6..<13.9:
-            return CaptionSpec(eyebrow: "02 / SPACE LENS", headline: "Click-to-drill Squarified Treemap with pixel-mosaic reveal")
-        case 14.0..<17.5:
-            return CaptionSpec(eyebrow: "03 / DEVELOPER JUNK", headline: "Docker Desktop, Ollama & HuggingFace LLMs, Xcode & build caches")
-        case 17.6..<22.7:
-            return CaptionSpec(eyebrow: "04 / LIVE MONITOR & ACTIVE PORTS", headline: "Mach CPU oscilloscope + native libproc TCP ports with one-click stop")
-        case 22.8..<28.6:
-            return CaptionSpec(eyebrow: "05 / ADAPTIVE STUDIO", headline: "Paper by day, Blackboard by night · Collapsible rail & ⌘K Palette")
+        case 2.7..<6.8:
+            return CaptionSpec(eyebrow: "01 / SMART CARE", headline: "Live Mac vitals, stale-on-focus scan & Trash-first cleanup")
+        case 6.8..<12.2:
+            return CaptionSpec(eyebrow: "02 / SPACE LENS", headline: "Multi-core APFS treemap · Home & Macintosh HD · Click-to-drill")
+        case 12.2..<15.6:
+            return CaptionSpec(eyebrow: "03 / DEVELOPER JUNK", headline: "Docker, Podman VMs, Ollama & HuggingFace LLMs, Xcode & caches")
+        case 15.6..<18.6:
+            return CaptionSpec(eyebrow: "04 / APPS & LEFTOVERS", headline: "Clean app uninstaller, Library artifacts & Launch Agents")
+        case 18.6..<23.4:
+            return CaptionSpec(eyebrow: "05 / LIVE MONITOR & ACTIVE PORTS", headline: "Mach CPU oscilloscope + native libproc TCP ports with one-click stop")
+        case 23.4..<28.6:
+            return CaptionSpec(eyebrow: "06 / PAPER ↔ BLACKBOARD", headline: "Adaptive macOS surfaces, 74pt icon rail & ⌘K Command Palette")
         default:
             return nil
         }
@@ -453,7 +453,7 @@ enum PromoRecorder {
                     in: ctx
                 )
                 drawCenteredText(
-                    "VERSION 3.1  ·  MACOS 14+ UNIVERSAL  ·  ATELIER ASTRA",
+                    "PURE SWIFT 6  ·  MACOS 14+ UNIVERSAL  ·  OPEN SOURCE (MIT)",
                     y: 652,
                     font: NSFont.monospacedSystemFont(ofSize: 13, weight: .semibold),
                     color: accentColor,
@@ -562,7 +562,7 @@ enum PromoRecorder {
                     progress: 1.0
                 )
                 drawCenteredText(
-                    "Luster 3.1",
+                    "Luster",
                     y: 424,
                     font: NSFont(name: "Georgia", size: 68) ?? NSFont.systemFont(ofSize: 68),
                     color: inkColor,
